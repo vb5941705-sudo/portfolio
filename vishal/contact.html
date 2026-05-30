@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. VISHAL BHIST | Contact</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-dark: #121212;
+            --bg-darker: #0a0a0f;
+            --cosmic-purple: #9D00FF;
+            --cosmic-pink: #ff0080;
+            --neon-purple: #b14af7;
+            --text-white: #ffffff;
+            --text-gray: #b0b0b0;
+            --card-bg: rgba(255,255,255,0.05);
+            --border-color: rgba(255,255,255,0.1);
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .logo { font-size: 24px; font-weight: 700; color: var(--cosmic-purple); }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--cosmic-purple); }
+        .nav-links a.active { color: var(--cosmic-purple); }
+
+        /* Main Container */
+        .container { padding: 150px 10% 80px; }
+        .page-title {
+            font-size: 45px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+        .page-title span { color: var(--cosmic-purple); }
+
+        /* Contact Wrapper */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+        .contact-form h3 {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+        .contact-form h3 span { color: var(--cosmic-purple); }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-white);
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--cosmic-purple);
+            box-shadow: 0 0 15px rgba(157, 0, 255, 0.2);
+        }
+        .form-group textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .submit-btn {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--cosmic-purple), var(--cosmic-pink));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(157, 0, 255, 0.4);
+        }
+
+        /* Contact Info */
+        .contact-info {
+            padding: 20px 0;
+        }
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+        .contact-info h3 span { color: var(--cosmic-purple); }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+        .info-item:hover {
+            border-color: var(--cosmic-purple);
+            transform: translateX(10px);
+        }
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--cosmic-purple), var(--cosmic-pink));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .info-text h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .info-text p {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        /* Social Media Links */
+        .social-section {
+            margin-top: 40px;
+        }
+        .social-section h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        .social-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+        .social-icon:hover {
+            background: var(--cosmic-purple);
+            border-color: var(--cosmic-purple);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(157, 0, 255, 0.3);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 60px;
+            background: linear-gradient(135deg, rgba(157, 0, 255, 0.1), rgba(255, 0, 128, 0.1));
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 80px;
+        }
+        .cta-section h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+        .cta-section p {
+            color: var(--text-gray);
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .btn-primary {
+            padding: 15px 35px;
+            background: var(--cosmic-purple);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(157, 0, 255, 0.4);
+        }
+        .btn-secondary {
+            padding: 15px 35px;
+            background: transparent;
+            color: var(--cosmic-purple);
+            border: 1px solid var(--cosmic-purple);
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-secondary:hover {
+            background: var(--cosmic-purple);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+        footer p { color: var(--text-gray); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .navbar { padding: 20px; }
+            .nav-links { display: none; }
+            .page-title { font-size: 35px; }
+            .container { padding: 120px 5% 50px; }
+            .cta-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">VISHAL.</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+<div class="container">
+        <h1 class="page-title">Contact <span>Me</span></h1>
+        <p class="page-subtitle">Get in touch for any project or collaboration</p>
+
+        <div class="contact-wrapper">
+            
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h3>Send <span>Message</span></h3>
+                <form>
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" placeholder="Enter subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Message</label>
+                        <textarea placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h3>Contact <span>Info</span></h3>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                  <div class="info-text">
+                    <h4>Email</h4>
+                      <p>vb5941705@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                  <div class="info-text">
+                    <h4>Phone</h4>
+                      <p>+91 8077289561</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>Location</h4>
+                        <p>India</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>Freelance</h4>
+                        <p>Available for work</p>
+                    </div>
+                </div>
+
+                <!-- Social Media Links -->
+                <div class="social-section">
+                    <h4>Follow <span style="color: var(--cosmic-purple);">Me</span></h4>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/vishal.bisht117/" class="social-icon" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@GD2d3danimation" class="social-icon" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.behance.net/vishalbisht14" class="social-icon" title="Behance">
+                            <i class="fab fa-behance"></i>
+                       
+                        </a>
+                       
+                           
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Let's Work <span style="color: var(--cosmic-purple);">Together</span></h2>
+            <p>Have a project in mind? Let's create something amazing together.</p>
+            <div class="cta-buttons">
+                <a href="mailto:tusharaditya@gmail.com" class="btn-primary">Hire Me</a>
+                <a href="portfolio.html" class="btn-secondary">View Portfolio</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Mr. Vishal Bisht. All Rights Reserved.&nbsp;</p>
+    </footer>
+
+</body>
+</html>

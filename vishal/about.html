@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. VISHAL BHIST | About Me</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-dark: #0d0d15;
+            --bg-cosmic: #1a0a2e;
+            --cosmic-purple: #9D00FF;
+            --cosmic-pink: #ff0080;
+            --cosmic-blue: #00d4ff;
+            --cosmic-violet: #7b00ff;
+            --text-white: #ffffff;
+            --text-gray: #b0b0b0;
+            --card-bg: rgba(157, 0, 255, 0.08);
+            --border-color: rgba(157, 0, 255, 0.3);
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Animated Cosmic Background */
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(157, 0, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 0, 128, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(123, 0, 255, 0.08) 0%, transparent 70%),
+                var(--bg-dark);
+            z-index: -1;
+            animation: cosmicPulse 8s ease-in-out infinite;
+        }
+        @keyframes cosmicPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Floating Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 13, 21, 0.9);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .logo { font-size: 24px; font-weight: 700; color: var(--cosmic-purple); }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--cosmic-purple); }
+        .nav-links a.active { color: var(--cosmic-purple); text-shadow: 0 0 10px var(--cosmic-purple); }
+
+        /* Main Container */
+        .container { padding: 150px 10% 80px; }
+        .page-title {
+            font-size: 50px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(135deg, var(--cosmic-purple), var(--cosmic-pink), var(--cosmic-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            background-size: 200% 200%;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+
+        /* About Section */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        .about-image {
+            width: 100%;
+            height: 420px;
+            background: linear-gradient(135deg, var(--cosmic-purple), var(--cosmic-pink), var(--cosmic-violet));
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(157, 0, 255, 0.3);
+        }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        .about-content h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+            color: var(--cosmic-purple);
+        }
+        .about-content p {
+            color: var(--text-gray);
+            font-size: 17px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        /* Skills Section */
+        .skills-section { margin-bottom: 60px; }
+        .section-heading {
+            font-size: 38px;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+        .section-heading span { color: var(--cosmic-purple); }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .skill-card {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(157, 0, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        .skill-card:hover::before {
+            left: 100%;
+        }
+        .skill-card:hover {
+            border-color: var(--cosmic-purple);
+            box-shadow: 0 10px 40px rgba(157, 0, 255, 0.25);
+            transform: translateY(-5px);
+        }
+        .skill-card h3 {
+            margin-bottom: 18px;
+            color: var(--cosmic-purple);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .skill-bar {
+            height: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cosmic-purple), var(--cosmic-pink));
+            border-radius: 15px;
+            box-shadow: 0 0 20px var(--cosmic-purple);
+            position: relative;
+        }
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: progressShine 2s ease-in-out infinite;
+        }
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Qualification Table */
+        .qualification-section { margin-bottom: 60px; }
+        .qualification-table {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .qualification-table th,
+        .qualification-table td {
+            padding: 22px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .qualification-table th {
+            background: linear-gradient(135deg, rgba(157, 0, 255, 0.2), rgba(255, 0, 128, 0.1));
+            color: var(--cosmic-purple);
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .qualification-table tr:last-child td { border-bottom: none; }
+        .qualification-table tr:hover td {
+            background: rgba(157, 0, 255, 0.05);
+        }
+
+        /* Tools Section */
+        .tools-section { margin-bottom: 60px; }
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .tool-tag {
+            background: var(--card-bg);
+            padding: 16px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .tool-tag:hover {
+            border-color: var(--cosmic-purple);
+            color: var(--cosmic-purple);
+            box-shadow: 0 0 25px rgba(157, 0, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Experience Card */
+        .experience-section { margin-bottom: 60px; }
+        .experience-card {
+            background: linear-gradient(135deg, rgba(157, 0, 255, 0.15), rgba(255, 0, 128, 0.1));
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(157, 0, 255, 0.3), transparent);
+            border-radius: 50%;
+            filter: blur(30px);
+        }
+        .experience-card h3 {
+            color: var(--cosmic-purple);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        .experience-card p {
+            color: var(--text-gray);
+            margin-bottom: 12px;
+        }
+        .year-badge {
+            display: inline-block;
+            background: var(--cosmic-purple);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 0 15px var(--cosmic-purple);
+        }
+
+        /* Achievements */
+        .achievements-section { margin-bottom: 60px; }
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .achievement-card {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .achievement-card::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(157, 0, 255, 0.1), transparent);
+            animation: cardGlow 4s ease-in-out infinite;
+        }
+        @keyframes cardGlow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .achievement-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cosmic-purple);
+            box-shadow: 0 20px 50px rgba(157, 0, 255, 0.25);
+        }
+        .achievement-card i {
+            font-size: 50px;
+            color: gold;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 20px gold;
+        }
+        .achievement-card h3 {
+            color: var(--cosmic-purple);
+            margin-bottom: 12px;
+            font-size: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .achievement-card p {
+            color: var(--text-gray);
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            background: rgba(13, 13, 21, 0.8);
+        }
+        footer p { color: var(--text-gray); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-section { grid-template-columns: 1fr; }
+            .navbar { padding: 20px; }
+            .nav-links { display: none; }
+            .page-title { font-size: 38px; }
+            .container { padding: 130px 5% 50px; }
+            .about-image { height: 300px; font-size: 80px !important; }
+        }
+    </style>
+</head>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">VISHAL.</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+<div class="container">
+        <h1 class="page-title">About <span>Me</span></h1>
+        
+        <!-- About Section -->
+        <div class="about-section">
+            <div class="about-image"><img src="portfolio/images/VISHAL.jpeg" width="600" height="600" alt=""/></div>
+            <div class="about-content">
+                <h2>Mr.VISHAL BHIST</h2>
+                <p>
+                  I am Mr. VISHAL BHIST, a creative Graphics Designer and Motion Graphics Artist with skills in branding, VFX, video editing and animation. I love transforming ideas into engaging visual experiences.
+              </p>
+                <p>
+                    With a passion for creativity and attention to detail, I have worked on various projects including logo design, social media branding, motion graphics, and video editing.
+                </p>
+          </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="skills-section">
+            <h2 class="section-heading">Technical <span>Skills</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Graphics Design</h3>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>Video Editing</h3>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>Motion Graphics</h3>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 88%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>VFX</h3>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>2D Animation</h3>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Qualification -->
+        <div class="qualification-section">
+            <h2 class="section-heading">Academic <span>Qualification</span></h2>
+            <table class="qualification-table">
+                <tr>
+                    <th>Qualification</th>
+                    <th>Board</th>
+                    <th>Percentage</th>
+                </tr>
+                <tr>
+                    <td>12th Pass</td>
+                    <td>CBSE / UP Board</td>
+                    <td>65%</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Software Tools -->
+        <div class="tools-section">
+            <h2 class="section-heading">Software <span>Tools</span></h2>
+            <div class="tools-grid">
+                <span class="tool-tag">Adobe Illustrator</span>
+                <span class="tool-tag">Adobe Photoshop</span>
+                <span class="tool-tag">Adobe InDesign</span>
+                <span class="tool-tag">Adobe Animate</span>
+                <span class="tool-tag">Adobe Premiere Pro</span>
+                <span class="tool-tag">Adobe After Effects</span>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="experience-section">
+            <h2 class="section-heading">Project <span>Experience</span></h2>
+            <div class="experience-card">
+                <h3>Freelance Logo Design - COMPUND .V Brand</h3>
+                <p>Designed creative brand identity logo for VALENTIR with modern typography and unique style.</p>
+                <span class="year-badge">Year: 2026</span>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="achievements-section">
+            <h2 class="section-heading">My <span>Achievements</span></h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <i class="fas fa-medal"></i>
+                    <h3>Best Student Award</h3>
+                    <p>Awarded for outstanding performance in creative designing</p>
+                </div>
+                <div class="achievement-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Emerging Graphics Designer</h3>
+                    <p>Recognized as emerging talent in graphics design</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Mr. Vishal Bisht. All Rights Reserved.&nbsp;</p>
+    </footer>
+
+</body>
+</html>

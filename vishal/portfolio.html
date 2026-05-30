@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. VISHAL BHIST | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-dark: #121212;
+            --bg-darker: #0a0a0f;
+            --cosmic-purple: #9D00FF;
+            --cosmic-pink: #ff0080;
+            --neon-purple: #b14af7;
+            --text-white: #ffffff;
+            --text-gray: #b0b0b0;
+            --card-bg: rgba(255,255,255,0.05);
+            --border-color: rgba(255,255,255,0.1);
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .logo { font-size: 24px; font-weight: 700; color: var(--cosmic-purple); }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--cosmic-purple); }
+        .nav-links a.active { color: var(--cosmic-purple); }
+
+        /* Main Container */
+        .container { padding: 150px 10% 80px; }
+        .page-title {
+            font-size: 45px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+        .page-title span { color: var(--cosmic-purple); }
+
+        /* Portfolio Tabs */
+        .portfolio-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        .tab-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: 1px solid var(--cosmic-purple);
+            color: var(--text-white);
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: var(--cosmic-purple);
+            color: white;
+            box-shadow: 0 0 20px rgba(157, 0, 255, 0.4);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+        .portfolio-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--cosmic-purple);
+            box-shadow: 0 15px 30px rgba(157, 0, 255, 0.2);
+        }
+        
+        /* Placeholder Image Area */
+        .project-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #1a0a2e, #2d1a4e);
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-image i {
+            font-size: 50px;
+            color: rgba(255,255,255,0.2);
+            margin-bottom: 10px;
+        }
+        .project-image span {
+            color: rgba(255,255,255,0.3);
+            font-size: 14px;
+        }
+        
+        /* Video Placeholder Overlay */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(157, 0, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .project-image:hover .video-overlay {
+            opacity: 1;
+        }
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--cosmic-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            box-shadow: 0 0 20px var(--cosmic-purple);
+        }
+
+        /* Card Content */
+        .card-content {
+            padding: 25px;
+        }
+        .card-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .card-content p {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .view-btn {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid var(--cosmic-purple);
+            color: var(--cosmic-purple);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .view-btn:hover {
+            background: var(--cosmic-purple);
+            color: white;
+            box-shadow: 0 0 15px rgba(157, 0, 255, 0.4);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section { margin-bottom: 80px; }
+        .testimonials-section h2 {
+            font-size: 35px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .testimonials-section h2 span { color: var(--cosmic-purple); }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+        .testimonial-card p {
+            color: var(--text-gray);
+            font-style: italic;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--cosmic-purple), var(--cosmic-pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .client-name {
+            color: var(--cosmic-purple);
+            font-weight: 600;
+        }
+        .client-brand {
+            color: var(--text-gray);
+            font-size: 13px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+        footer p { color: var(--text-gray); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar { padding: 20px; }
+            .nav-links { display: none; }
+            .page-title { font-size: 35px; }
+            .container { padding: 120px 5% 50px; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">VISHAL.</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html" class="active">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">My <span>Portfolio</span></h1>
+        <p class="page-subtitle">Showcasing my creative work and projects</p>
+        
+        <!-- Portfolio Tabs -->
+        <div class="portfolio-tabs">
+            
+            
+            <button class="tab-btn" onclick="filterPortfolio('social')">All Project</button>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="portfolio-grid">
+            
+            <!-- Logo Design Projects -->
+            <div class="portfolio-card" data-category="logo">
+                <div class="project-image">
+                    <!-- APNI IMAGE YAHAN LAGAEN -->
+                    <!-- <img src="your-logo-image.jpg" style="width:100%; height:100%; object-fit:cover;"> -->
+                    <i class="fas fa-pen-nib"></i>
+                    <span><img src="portfolio/images/logo design.png" width="400" height="400" alt=""/></span>
+                    <div class="video-overlay">
+                      
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>G.D  Logo Design</h3>
+                    <p>Creative brand identity logo design with modern typography and unique style for G.D Brand.</p>
+                    <button class="view-btn">View Project</button>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="logo">
+                <div class="project-image">
+                    
+                    <span><img src="portfolio/images/ChatGPT Image May 30, 2026, 02_25_30 PM.png" width="400" height="400" alt=""/></span>
+                </div>
+                <div class="card-content">
+                    <h3>POLYGONAL ILLUSTRATION</h3>
+                    <p>Professional logo design for TUSACHI Brand with elegant and minimal approach.</p>
+                    <button class="view-btn">View Project</button>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="logo">
+                <div class="project-image">
+                  
+                    <span><img src="portfolio/images/character.png" width="300" height="300" alt=""/></span>
+                </div>
+                <div class="card-content">
+                    <h3>Brand Logo Collection</h3>
+                    <p>Multiple logo designs created for various clients with unique brand identities.</p>
+                    <button class="view-btn">View Project</button>
+                </div>
+            </div>
+
+            <!-- Motion Graphics Projects -->
+            <div class="portfolio-card" data-category="motion">
+                <div class="project-image">
+                    <!-- APNI VIDEO YAHAN LAGAEN -->
+                    <!-- <video src="your-video.mp4" style="width:100%; height:100%; object-fit:cover;"></video> -->
+                    <i class="fas fa-film"></i>
+                    <span><iframe width="560" height="315" src="https://www.youtube.com/embed/YnH7kgXENIc?si=-bVLILz-3Y7DvmM3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></span>
+                    <div class="video-overlay">
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>masking Video</h3>
+                    <p>Dynamic motion graphics video for brand promotion with smooth animations and transitions.</p>
+                    <button class="view-btn">Watch Video</button>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="motion">
+                <div class="project-image">
+                    <i class="fas fa-film"></i>
+                    <span><img src="portfolio/images/GUN.png" width="400" height="400" alt=""/></span>
+                </div>
+                <div class="card-content">
+                    <h3>A.I IMAGES</h3>
+                    <p>Custom animated YouTube intro for content creators with custom branding.</p>
+                    <button class="view-btn">Watch Video</button>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="motion">
+                <div class="project-image">
+                   
+                    <span><iframe width="560" height="315" src="https://www.youtube.com/embed/RM3ewlPzhng?si=3bLD3TvH-EV7c7km" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></span>
+                </div>
+                <div class="card-content">
+                    <h3>Product Animation</h3>
+                    <p>3D product animation with motion graphics and visual effects.</p>
+                    <button class="view-btn">Watch Video</button>
+                </div>
+            </div>
+
+            <!-- VFX Projects -->
+            <div class="portfolio-card" data-category="vfx">
+                <div class="project-image">
+                   
+                    <span><iframe width="560" height="315" src="https://www.youtube.com/embed/lVFGOrWlGsQ?si=zJNSoPGeoRQvDScX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></span>
+                </div>
+                <div class="card-content">
+                    <h3>YT VIDEO</h3>
+                    <p>Professional visual effects composition with green screen work and CGI elements.</p>
+                    <button class="view-btn">Watch Video</button>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="vfx">
+                <div class="project-image">
+                  
+                    <span><iframe width="560" height="315" src="https://www.youtube.com/embed/dHbbCrA_Zzo?si=Cxr0p9Q6ynUS1W-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></span>
+                </div>
+                <div class="card-content">
+                    <h3>Green Screen VFX</h3>
+                    <p>Green screen composition with background replacement and visual effects.</p>
+                    <button class="view-btn">Watch Video</button>
+                </div>
+            </div>
+
+            <!-- Video Editing Projects -->
+            <div class="portfolio-card" data-category="video">
+                <div class="project-image">
+                    
+                    <span><img src="portfolio/images/photoshop.png" width="400" height="400" alt=""/></span>
+                </div>
+                <div class="card-content">
+                    <h3>photoshop</h3>
+                    <p>Engaging video editing for YouTube content with color grading and sound design.</p>
+                    <button class="view-btn">Watch Video</button>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="video">
+                <div class="project-image">
+                   
+                    <span><img src="portfolio/images/bike.png" width="400" height="400" alt=""/></span>
+                </div>
+                <div class="card-content">
+                    <h3>ILLUSTARTOR</h3>
+                    <p>Professional short film editing with seamless cuts and visual storytelling.</p>
+                    <button class="view-btn">Watch Video</button>
+                </div>
+            </div>
+
+            <!-- Social Media Projects -->
+            <div class="portfolio-card" data-category="social">
+                <div class="project-image">
+                   
+                    <span><iframe width="560" height="315" src="https://www.youtube.com/embed/dHbbCrA_Zzo?si=Cxr0p9Q6ynUS1W-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></span>
+                </div>
+                <div class="card-content">
+                    <h3>ROTOSCOPING</h3>
+                    <p>Creative social media posts and banners for brand marketing and promotions.</p>
+                    <button class="view-btn">View Project</button>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="social">
+                <div class="project-image">
+                   
+                    <span><img src="portfolio/images/anatomy.jpg" width="400" height="600" alt=""/></span>
+                </div>
+                <div class="card-content">
+                    <h3>ANATOMY</h3>
+                    <p>Complete Instagram post pack with cohesive design for brand awareness.</p>
+                    <button class="view-btn">HUMAN ANATOMY</button>
+                </div>
+            </div>
+
+        </div>
+
+       
+					   
+    <footer>
+        <p>© 2026 Mr. Vishal Bisht. All Rights Reserved.&nbsp;</p>
+    </footer>
